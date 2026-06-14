@@ -11,7 +11,8 @@ html{scroll-behavior:smooth}
 :root{--cream:#F2EDE6;--cream-dark:#E8E0D5;--caramel:#C7512E;--caramel-dark:#A34125;--brown:#4A3730;--brown-deep:#2C2420;--warm-gray:#8A7C70;--warm-gray-light:#B5A99B;--white:#FCFAF7;--font-display:'Playfair Display',serif;--font-body:'Source Serif 4',serif;--ease-out-expo:cubic-bezier(0.16,1,0.3,1);--ease-smooth:cubic-bezier(0.65,0,0.35,1)}
 body{font-family:var(--font-body);background:var(--cream);color:var(--brown);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-repeat:repeat;background-size:256px 256px}
-img{display:block;max-width:100%;height:auto}
+img{display:block;max-width:100%;height:auto;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;pointer-events:none}
+.photo-wrap::after{content:'';position:absolute;inset:0;z-index:1}
 a{color:inherit;text-decoration:none}
 .container{max-width:1280px;margin:0 auto;padding:0 32px}
 .section{padding:120px 0}
@@ -53,7 +54,7 @@ nav .nav-links a:hover{opacity:1}
 .film-border:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(44,36,32,.12)}
 .film-border .film-sprockets::before,.film-border .film-sprockets::after{content:'· · · · · · · · · · · · · · · · ·';display:block;font-size:8px;letter-spacing:6px;color:var(--warm-gray-light);text-align:center;padding:3px 0;opacity:.4}
 .photo-wrap{position:relative;overflow:hidden;width:100%}
-.photo-wrap img{width:100%;display:block;transition:transform .7s var(--ease-out-expo)}
+.photo-wrap img{width:100%;display:block;transition:transform .7s var(--ease-out-expo);-webkit-user-select:none;user-select:none;pointer-events:none}
 .film-border:hover .photo-wrap img{transform:scale(1.03)}
 .masonry-item .overlay-info{position:absolute;inset:0;background:rgba(44,36,32,.6);backdrop-filter:blur(3px);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity .5s var(--ease-smooth);padding:24px;text-align:center;color:var(--white)}
 .masonry-item:hover .overlay-info{opacity:1}
@@ -63,8 +64,8 @@ nav .nav-links a:hover{opacity:1}
 .lightbox.open{opacity:1;pointer-events:auto}
 .lightbox-inner{max-width:1200px;width:100%;max-height:90vh;display:flex;flex-direction:column;align-items:center;transform:scale(.94);transition:transform .5s var(--ease-out-expo)}
 .lightbox.open .lightbox-inner{transform:scale(1)}
-.lightbox-image-wrap{width:100%;max-height:80vh;display:flex;align-items:center;justify-content:center;overflow:hidden;background:rgba(255,255,255,.03)}
-.lightbox-image-wrap img{max-width:100%;max-height:80vh;object-fit:contain;box-shadow:0 8px 60px rgba(0,0,0,.4)}
+.lightbox-image-wrap{width:100%;max-height:80vh;display:flex;align-items:center;justify-content:center;overflow:hidden;background:rgba(255,255,255,.03);position:relative}
+.lightbox-image-wrap img{max-width:100%;max-height:80vh;object-fit:contain;box-shadow:0 8px 60px rgba(0,0,0,.4);-webkit-user-select:none;user-select:none;pointer-events:none}
 .lightbox-meta{margin-top:20px;text-align:center;color:var(--cream)}
 .lightbox-meta h3{font-family:var(--font-display);font-size:22px;font-weight:400;font-style:italic}
 .lightbox-meta p{color:var(--warm-gray-light);font-size:14px;margin-top:4px}
@@ -265,9 +266,4 @@ new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classLis
 window.onscroll=()=>document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>80);
 const N=document.getElementById('navToggle'),NL=document.getElementById('navLinks');
 N.onclick=()=>{N.classList.toggle('open');NL.classList.toggle('open')};
-document.querySelectorAll('#navLinks a').forEach(a=>{a.onclick=()=>{N.classList.remove('open');NL.classList.remove('open')}});
-document.querySelector('.submit-btn').onclick=function(){const o=this.textContent;this.textContent='已收到 ✓';this.style.background='#5a7a5a';setTimeout(()=>{this.textContent=o;this.style.background=''},2000)};
-r(fd);
-</script>
-</body>
-</html>
+document.querySelectorAll('#navLinks a').forEach(a=>{a.onclick=()=>{N.classLis
