@@ -262,8 +262,8 @@ document.getElementById('lightboxClose').onclick=cl;
 document.getElementById('lbPrev').onclick=pv;document.getElementById('lbNext').onclick=nx;
 L.onclick=e=>{if(e.target===L)cl()};
 document.onkeydown=e=>{if(!L.classList.contains('open'))return;if(e.key==='Escape')cl();if(e.key==='ArrowLeft')pv();if(e.key==='ArrowRight')nx()};
-new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible')})},{threshold:.1}).observe(document.querySelector('.reveal'));
+let O=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible')})},{threshold:.1});document.querySelectorAll('.reveal').forEach(el=>O.observe(el));
 window.onscroll=()=>document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>80);
 const N=document.getElementById('navToggle'),NL=document.getElementById('navLinks');
 N.onclick=()=>{N.classList.toggle('open');NL.classList.toggle('open')};
-document.querySelectorAll('#navLinks a').forEach(a=>{a.onclick=()=>{N.classLis
+document.querySelectorAll('#navLinks a').forEach(a=
