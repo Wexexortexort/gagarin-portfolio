@@ -266,4 +266,11 @@ let O=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.cl
 window.onscroll=()=>document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>80);
 const N=document.getElementById('navToggle'),NL=document.getElementById('navLinks');
 N.onclick=()=>{N.classList.toggle('open');NL.classList.toggle('open')};
-document.querySelectorAll('#navLinks a').forEach(a=
+document.querySelectorAll('#navLinks a').forEach(a=>{a.onclick=()=>{N.classList.remove('open');NL.classList.remove('open')}});
+document.querySelector('.submit-btn').onclick=function(){const o=this.textContent;this.textContent='已收到 ✓';this.style.background='#5a7a5a';setTimeout(()=>{this.textContent=o;this.style.background=''},2000)};
+r(fd);
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&(e.key==='s'||e.key==='S'||e.key==='u'||e.key==='U'))e.preventDefault()});
+</script>
+</body>
+</html>
